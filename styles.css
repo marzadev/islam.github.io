@@ -550,3 +550,60 @@ body::before {
 .trip-place svg { color: var(--pink); }
 .trip figcaption { text-align: left; }
 .trip-place { display: flex; }
+
+/* =========================================================
+   Motion layer (see bottom of main.js)
+   ========================================================= */
+.scroll-progress {
+  position: fixed; left: 0; top: 0; height: 3px; width: 100%; z-index: 50;
+  background: var(--accent-grad); transform-origin: 0 50%; transform: scaleX(0); pointer-events: none;
+}
+
+/* hero entrance */
+.motion .hero-in { opacity: 0; animation: hero-in .9s cubic-bezier(.2, .7, .2, 1) forwards; }
+@keyframes hero-in { from { opacity: 0; transform: translateY(18px); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+
+/* scroll reveal */
+.motion .reveal { opacity: 0; transform: translateY(26px); transition: opacity .8s cubic-bezier(.2, .7, .2, 1) var(--d, 0ms), transform .8s cubic-bezier(.2, .7, .2, 1) var(--d, 0ms); }
+.motion .reveal.in { opacity: 1; transform: none; }
+/* cards keep their own hover transitions once revealed */
+.motion .card.reveal.in { transition: opacity .8s var(--d, 0ms), transform .35s cubic-bezier(.2, .7, .2, 1), box-shadow .3s; }
+
+/* background parallax: blobs follow the cursor a little (composes with their drift animation) */
+.hero .blob, .contact .blob { translate: var(--px, 0) var(--py, 0); transition: translate 1.2s cubic-bezier(.2, .7, .2, 1); }
+.hero .b2, .contact .b2 { translate: calc(var(--px, 0) * -1.3) calc(var(--py, 0) * -1.3); }
+.hero .b3, .contact .b3 { translate: calc(var(--px, 0) * 0.6) calc(var(--py, 0) * 0.6); }
+
+/* cursor glow on cards */
+.card, .wip, .passion, .timeline > li, .journey li, .skill-group, .edu-card, .trip { position: relative; }
+.card::before, .wip::before, .passion::before, .timeline > li::before, .journey li::before,
+.skill-group::before, .edu-card::before, .trip::before, .hero-card::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 1;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(5, 147, 198, .10), rgba(216, 57, 149, .06) 40%, transparent 70%);
+  opacity: 0; transition: opacity .35s ease;
+}
+.hero-card { position: relative; }
+.hero-card::before { background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, .22), transparent 65%); }
+@media (hover: hover) {
+  .card:hover::before, .wip:hover::before, .passion:hover::before, .timeline > li:hover::before, .journey li:hover::before,
+  .skill-group:hover::before, .edu-card:hover::before, .trip:hover::before, .hero-card:hover::before { opacity: 1; }
+}
+.card { transform-style: preserve-3d; will-change: transform; transition: transform .35s cubic-bezier(.2, .7, .2, 1), box-shadow .3s; }
+.hero-card { transition: transform .35s cubic-bezier(.2, .7, .2, 1); }
+
+/* smoother micro-interactions */
+.btn { transition: transform .25s cubic-bezier(.2, .7, .2, 1), box-shadow .25s, background .25s; }
+.btn:hover { transform: translateY(-2px) scale(1.02); }
+.btn.light:hover, .btn.grad:hover { box-shadow: 0 14px 34px -12px rgba(216, 57, 149, .55); }
+.chip { transition: all .25s cubic-bezier(.2, .7, .2, 1); }
+.chip:hover { transform: translateY(-1px); }
+.skill-group li, .wip-tags li { transition: transform .2s, border-color .2s, color .2s; }
+.skill-group li:hover, .wip-tags li:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--pink) 45%, var(--line)); }
+.pill-nav a { transition: background .25s, color .25s; }
+.trip img, .passion-img img { transition: transform .8s cubic-bezier(.2, .7, .2, 1); }
+.trip:hover img, .passion:hover .passion-img img { transform: scale(1.05); }
+
+@media (prefers-reduced-motion: reduce) {
+  .card, .hero-card, .btn, .chip { transition: none; }
+  .btn:hover { transform: none; }
+}

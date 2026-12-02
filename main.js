@@ -246,3 +246,116 @@ if ($("#case")) {
     `;
   }
 }
+
+/* =========================================================
+   Motion layer: scroll reveals, hero entrance, count-ups,
+   cursor glow, card tilt, background parallax, progress bar.
+   Everything is skipped for users who prefer reduced motion.
+   ========================================================= */
+(function motion() {
+  const root = document.documentElement;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const finePointer = matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+  /* scroll progress bar (cheap; kept even with reduced motion) */
+  const bar = document.createElement("div");
+  bar.className = "scroll-progress";
+  document.body.appendChild(bar);
+  const setBar = () => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    bar.style.transform = `scaleX(${max > 0 ? Math.min(1, scrollY / max) : 0})`;
+  };
+  addEventListener("scroll", setBar, { passive: true });
+  addEventListener("resize", setBar);
+  setBar();
+
+  if (reduce || !("IntersectionObserver" in window)) return;
+  root.classList.add("motion");
+
+  /* hero entrance: stagger the header copy and the glass card */
+  document
+    .querySelectorAll(".hero-copy > *, .band-inner > *, .hero-card, .hero-strip > div")
+    .forEach((el, i) => {
+      el.classList.add("hero-in");
+      el.style.animationDelay = `${120 + i * 80}ms`;
+    });
+
+  /* scroll reveal with per-group stagger */
+  const groups = [
+    ".section-head", ".filters", ".grid > .card", ".wip-grid > .wip", ".about > *",
+    ".about-text > p", ".about .cta", ".timeline > li", ".edu-card", ".skills > .skill-group",
+    ".journey > li", ".trips > .trip", ".passions > .passion", ".contact",
+    ".case-hero", ".spec-sheet > div", ".case-section", ".next-project",
+  ];
+  const items = [];
+  groups.forEach((sel) => {
+    const els = [...document.querySelectorAll(sel)].filter((el) => !el.closest(".hero"));
+    els.forEach((el, i) => {
+      el.classList.add("reveal");
+      el.style.setProperty("--d", `${Math.min(i, 6) * 70}ms`);
+      items.push(el);
+    });
+  });
+  const io = new IntersectionObserver(
+    (entries) => entries.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+    }),
+    { rootMargin: "0px 0px -8% 0px", threshold: 0.08 }
+  );
+  items.forEach((el) => io.observe(el));
+
+  /* count-up for purely numeric stats */
+  const counters = document.querySelectorAll(".hero-strip dd, .spec-sheet dd, .mini-specs dd, .hc-specs dd");
+  const cio = new IntersectionObserver((entries) => entries.forEach((e) => {
+    if (!e.isIntersecting) return;
+    cio.unobserve(e.target);
+    const el = e.target, txt = el.textContent.trim();
+    const m = txt.match(/^([^\d]*)(\d+(?:\.\d+)?)(.*)$/);
+    if (!m || txt.includes("/") || txt.includes("–")) return;
+    const [, pre, num, post] = m, end = parseFloat(num), dec = (num.split(".")[1] || "").length;
+    const t0 = performance.now(), dur = 1100;
+    const tick = (t) => {
+      const k = Math.min(1, (t - t0) / dur), ease = 1 - Math.pow(1 - k, 3);
+      el.textContent = pre + (end * ease).toFixed(dec) + post;
+      if (k < 1) requestAnimationFrame(tick); else el.textContent = txt;
+    };
+    requestAnimationFrame(tick);
+  }), { threshold: 0.6 });
+  counters.forEach((el) => cio.observe(el));
+
+  if (!finePointer) return;
+
+  /* cursor-following glow on cards */
+  const glowSel = ".card, .wip, .passion, .timeline > li, .journey li, .skill-group, .edu-card, .trip, .hero-card";
+  document.addEventListener("pointermove", (e) => {
+    const el = e.target.closest(glowSel);
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    el.style.setProperty("--mx", `${e.clientX - r.left}px`);
+    el.style.setProperty("--my", `${e.clientY - r.top}px`);
+  }, { passive: true });
+
+  /* gentle 3D tilt on project cards */
+  document.querySelectorAll(".card, .hero-card").forEach((card) => {
+    let raf = 0;
+    card.addEventListener("pointermove", (e) => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const r = card.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+        const max = card.classList.contains("featured") ? 2.5 : 4;
+        card.style.transform = `perspective(900px) rotateX(${(-y * max).toFixed(2)}deg) rotateY(${(x * max).toFixed(2)}deg) translateY(-4px)`;
+      });
+    });
+    card.addEventListener("pointerleave", () => { cancelAnimationFrame(raf); card.style.transform = ""; });
+  });
+
+  /* gradient blobs drift with the mouse */
+  document.querySelectorAll(".hero, .contact").forEach((zone) => {
+    zone.addEventListener("pointermove", (e) => {
+      const r = zone.getBoundingClientRect();
+      zone.style.setProperty("--px", `${((e.clientX - r.left) / r.width - 0.5) * 40}px`);
+      zone.style.setProperty("--py", `${((e.clientY - r.top) / r.height - 0.5) * 30}px`);
+    }, { passive: true });
+  });
+})();
