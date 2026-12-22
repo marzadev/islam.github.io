@@ -10,15 +10,17 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
-<body data-page="home">
+<body data-page="home" class="one-page">
   <header class="nav">
     <div class="wrap nav-inner">
-      <a href="index.html" class="brand"><span class="logo-mark" aria-hidden="true"></span><span data-field="name"></span></a>
-      <nav class="pill-nav glass">
-        <a href="projects.html" data-nav="projects">Projects</a>
-        <a href="experience.html" data-nav="experience">Experience</a>
-        <a href="life.html" data-nav="life">Off the Clock</a>
-        <a href="index.html#contact" data-nav="contact">Contact</a>
+      <a href="#top" class="brand"><span class="logo-mark" aria-hidden="true"></span><span data-field="name"></span></a>
+      <nav class="pill-nav glass" aria-label="Sections">
+        <span class="nav-indicator" aria-hidden="true"></span>
+        <a href="#about" data-nav="about">About</a>
+        <a href="#projects" data-nav="projects">Projects</a>
+        <a href="#experience" data-nav="experience">Experience</a>
+        <a href="#life" data-nav="life">Off the Clock</a>
+        <a href="#contact" data-nav="contact">Contact</a>
       </nav>
       <div class="nav-actions">
         <button class="theme-toggle glass" aria-label="Toggle dark mode"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
@@ -26,8 +28,19 @@
     </div>
   </header>
 
+  <!-- side rail: one dot per section, fills as you scroll -->
+  <nav class="rail" aria-label="Section progress">
+    <a href="#top" data-rail="top"><span>Home</span></a>
+    <a href="#about" data-rail="about"><span>About</span></a>
+    <a href="#projects" data-rail="projects"><span>Projects</span></a>
+    <a href="#experience" data-rail="experience"><span>Experience</span></a>
+    <a href="#life" data-rail="life"><span>Off the Clock</span></a>
+    <a href="#contact" data-rail="contact"><span>Contact</span></a>
+  </nav>
+
   <main>
-    <section class="hero">
+    <!-- ================= HOME ================= -->
+    <section class="hero" id="top" data-section="top">
       <div class="hero-bg" aria-hidden="true">
         <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span><span class="blob b4"></span>
         <div class="reeds"></div>
@@ -39,8 +52,8 @@
           <p class="hero-role" data-field="title"></p>
           <p class="lede" data-field="tagline"></p>
           <div class="cta">
-            <a class="btn light" href="projects.html">View projects ↗</a>
-            <a class="btn ghost" id="resume-link" target="_blank" rel="noopener">Résumé ↓</a>
+            <a class="btn light" href="#projects">View projects ↓</a>
+            <a class="btn ghost resume-link" target="_blank" rel="noopener">Résumé ↗</a>
           </div>
         </div>
         <a class="glass hero-card" id="hero-card"></a>
@@ -48,43 +61,98 @@
       <div class="wrap">
         <dl class="hero-strip" id="stats"></dl>
       </div>
+      <a class="scroll-cue" href="#about" aria-label="Scroll to About"><span></span></a>
     </section>
 
-    <section class="wrap section">
-      <div class="section-head row">
-        <div><span class="kicker">Selected work</span><h2>Featured projects</h2></div>
-        <a class="btn outline" href="projects.html">All projects ↗</a>
-      </div>
-      <div class="grid" id="project-grid" data-only="featured"></div>
-    </section>
+    <!-- tools ticker -->
+    <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee"></div></div>
 
-    <section class="wrap section">
+    <!-- ================= ABOUT ================= -->
+    <section class="chapter wrap" id="about" data-section="about">
+      <span class="chapter-num" aria-hidden="true">01</span>
       <div class="section-head">
-        <span class="kicker">About</span>
-        <h2>Hello, I'm <span data-field="name"></span></h2>
+        <span class="kicker">01 — About</span>
+        <h2 class="split">Hello, I'm <span data-field="name"></span></h2>
       </div>
       <div class="about">
-        <img class="photo" data-src="photo" alt="Portrait of Marzanul Islam">
+        <img class="photo" data-src="photo" width="1200" height="1600" alt="Marzanul Islam in Chicago">
         <div>
           <div id="about-text" class="about-text"></div>
           <div class="cta">
-            <a class="btn grad" href="experience.html">Experience &amp; research ↗</a>
-            <a class="btn outline" href="life.html">Off the clock ↗</a>
+            <a class="btn grad" href="#experience">Experience &amp; research ↓</a>
+            <a class="btn outline" href="#life">Off the clock ↓</a>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="contact" class="section contact-wrap">
+    <!-- ================= PROJECTS ================= -->
+    <section class="chapter wrap" id="projects" data-section="projects">
+      <span class="chapter-num" aria-hidden="true">02</span>
+      <div class="section-head">
+        <span class="kicker">02 — Selected work</span>
+        <h2 class="split">Projects</h2>
+        <p class="lede">Things I've designed, analyzed, built and coded, in class, in clubs and on my own.</p>
+      </div>
+      <div class="filters" id="filters"></div>
+      <div class="grid" id="project-grid"></div>
+
+      <div class="in-progress" id="in-progress-wrap">
+        <div class="section-head sub"><span class="kicker">What's next</span><h3 class="sub-title">In progress</h3></div>
+        <div class="wip-grid" id="in-progress"></div>
+      </div>
+    </section>
+
+    <!-- ================= EXPERIENCE ================= -->
+    <section class="chapter wrap" id="experience" data-section="experience">
+      <span class="chapter-num" aria-hidden="true">03</span>
+      <div class="section-head row">
+        <div>
+          <span class="kicker">03 — Research &amp; industry</span>
+          <h2 class="split">Experience</h2>
+          <p class="lede">Lab research at Georgia Tech and GTRI, plus industry experience in the UAE.</p>
+        </div>
+        <a class="btn outline resume-link" target="_blank" rel="noopener">Download résumé ↗</a>
+      </div>
+      <ol class="timeline" id="timeline"></ol>
+
+      <div class="section-head sub"><span class="kicker">Education</span><h3 class="sub-title">Education</h3></div>
+      <div class="edu-card" id="education"></div>
+
+      <div class="section-head sub"><span class="kicker">Toolkit</span><h3 class="sub-title">Skills</h3></div>
+      <div class="skills" id="skills"></div>
+    </section>
+
+    <!-- ================= OFF THE CLOCK ================= -->
+    <section class="chapter wrap" id="life" data-section="life">
+      <span class="chapter-num" aria-hidden="true">04</span>
+      <div class="section-head">
+        <span class="kicker">04 — Beyond engineering</span>
+        <h2 class="split" data-life="pageTitle"></h2>
+        <p class="lede" data-life="intro"></p>
+      </div>
+
+      <div class="section-head sub"><span class="kicker">My story</span><h3 class="sub-title">From Bangladesh to Atlanta</h3></div>
+      <ol class="journey" id="journey"></ol>
+
+      <div class="section-head sub"><span class="kicker">Travel</span><h3 class="sub-title">Places I've been</h3><p class="lede" data-life="travelIntro"></p></div>
+      <div class="trips" id="trips"></div>
+
+      <div class="section-head sub"><span class="kicker">Sports</span><h3 class="sub-title">What I enjoy</h3><p class="lede">I love both playing and watching football, and I never miss a Formula 1 race weekend.</p></div>
+      <div class="passions" id="passions"></div>
+    </section>
+
+    <!-- ================= CONTACT ================= -->
+    <section id="contact" class="section contact-wrap" data-section="contact">
       <div class="wrap">
         <div class="contact">
           <div class="hero-bg" aria-hidden="true">
-        <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
-        <div class="reeds"></div>
-      </div>
+            <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+            <div class="reeds"></div>
+          </div>
           <div class="contact-inner">
-            <span class="kicker light">Contact</span>
-            <h2>Let's build something.</h2>
+            <span class="kicker light">05 — Contact</span>
+            <h2 class="split">Let's build something.</h2>
             <p class="lede">Hiring for a design, research, or test role? I'd love to hear about it.</p>
             <div class="cta" id="contact-links"></div>
           </div>
@@ -95,7 +163,7 @@
 
   <footer class="wrap footer">
     <span>© <span id="year"></span> <span data-field="name"></span></span>
-    <span data-field="location"></span>
+    <a href="#top" class="to-top">Back to top ↑</a>
   </footer>
 
   <script src="content.js"></script>

@@ -59,7 +59,7 @@ document.querySelectorAll("[data-nav]").forEach((a) => a.classList.toggle("activ
 document.querySelectorAll("[data-field]").forEach((el) => (el.textContent = SITE[el.dataset.field] || ""));
 document.querySelectorAll("[data-src]").forEach((el) => (el.src = SITE[el.dataset.src] || ""));
 document.querySelectorAll("[data-life]").forEach((el) => (el.textContent = SITE.life?.[el.dataset.life] || ""));
-document.querySelectorAll("#resume-link").forEach((el) => (el.href = SITE.resume));
+document.querySelectorAll("#resume-link, .resume-link").forEach((el) => (el.href = SITE.resume));
 $("#year").textContent = new Date().getFullYear();
 
 const titles = { home: `${SITE.name} | ${SITE.title}`, projects: "Projects", experience: "Experience & Research", life: SITE.life?.pageTitle };
@@ -214,7 +214,7 @@ if ($("#case")) {
   const p = PROJECTS[idx];
 
   if (!p) {
-    $("#case-head").innerHTML = `<h1>Project not found</h1><p class="lede"><a href="projects.html">Back to all projects</a></p>`;
+    $("#case-head").innerHTML = `<h1>Project not found</h1><p class="lede"><a href="index.html#projects">Back to all projects</a></p>`;
   } else {
     document.title = `${p.title} | ${SITE.name}`;
     const next = PROJECTS[(idx + 1) % PROJECTS.length];
@@ -358,4 +358,151 @@ if ($("#case")) {
       zone.style.setProperty("--py", `${((e.clientY - r.top) / r.height - 0.5) * 30}px`);
     }, { passive: true });
   });
+})();
+
+
+/* =========================================================
+   One-page experience: scroll-synced nav + side rail,
+   tools ticker, headline word reveals, scroll parallax.
+   ========================================================= */
+(function onePage() {
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const nav = $(".pill-nav");
+  const indicator = $(".nav-indicator");
+
+  /* sliding highlight behind the active menu item */
+  const placeIndicator = (link) => {
+    if (!indicator || !nav) return;
+    if (!link || getComputedStyle(link).display === "none") { indicator.style.opacity = "0"; return; }
+    indicator.style.opacity = "1";
+    indicator.style.width = `${link.offsetWidth}px`;
+    indicator.style.transform = `translateX(${link.offsetLeft}px)`;
+  };
+  const activeLink = () => nav && nav.querySelector("a.active");
+  addEventListener("resize", () => placeIndicator(activeLink()));
+  document.fonts?.ready.then(() => placeIndicator(activeLink()));
+  placeIndicator(activeLink());
+
+  /* tools ticker */
+  const track = $("#marquee");
+  if (track) {
+    const items = SITE.skills
+      .filter((g) => !/coursework/i.test(g.group))
+      .flatMap((g) => g.items)
+      .filter((v, i, a) => a.indexOf(v) === i)
+      .slice(0, 26);
+    const row = items.map((t) => `<span class="mq-item">${esc(t)}</span><span class="mq-dot">✦</span>`).join("");
+    track.innerHTML = row + row; // doubled for a seamless loop
+  }
+
+  if (!document.body.classList.contains("one-page")) return;
+
+  /* scroll spy: which section is under the top third of the screen */
+  const sections = [...document.querySelectorAll("[data-section]")];
+  const links = [...document.querySelectorAll(".pill-nav a[data-nav]")];
+  const rails = [...document.querySelectorAll(".rail a")];
+  let current = null;
+  let landing = false; // true while jumping to a #section on arrival
+  const setActive = (id) => {
+    if (landing || id === current) return;
+    current = id;
+    links.forEach((a) => a.classList.toggle("active", a.dataset.nav === id));
+    rails.forEach((a) => a.classList.toggle("active", a.dataset.rail === id));
+    const link = links.find((a) => a.dataset.nav === id);
+    placeIndicator(link);
+    // keep the active item visible in the swipeable mobile menu
+    if (link && nav.scrollWidth > nav.clientWidth) nav.scrollTo({ left: link.offsetLeft - 24, behavior: reduce ? "auto" : "smooth" });
+    const hash = id && id !== "top" ? `#${id}` : location.pathname + location.search;
+    try { history.replaceState(null, "", hash); } catch (e) {}
+    document.body.dataset.active = id || "top";
+  };
+  const spy = () => {
+    const line = innerHeight * 0.35;
+    let id = "top";
+    for (const s of sections) if (s.getBoundingClientRect().top <= line) id = s.dataset.section;
+    // reaching the very bottom always lights up the last section
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) id = sections[sections.length - 1].dataset.section;
+    setActive(id);
+  };
+  let ticking = false;
+  addEventListener("scroll", () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => { spy(); parallax(); ticking = false; });
+  }, { passive: true });
+  addEventListener("resize", spy);
+
+  /* arriving with a #hash (e.g. from a case-study page): land there after layout settles */
+  if (location.hash) {
+    const target = document.querySelector(location.hash);
+    if (target) {
+      let userMoved = false;
+      const mark = () => (userMoved = true);
+      ["wheel", "touchstart", "keydown"].forEach((ev) => addEventListener(ev, mark, { once: true, passive: true }));
+      landing = true;
+      const land = () => { if (!userMoved) target.scrollIntoView({ behavior: "instant", block: "start" }); };
+      land();
+      setTimeout(land, 60);
+      addEventListener("load", () => { land(); setTimeout(() => { land(); landing = false; spy(); }, 250); });
+      setTimeout(() => (landing = false), 4000); // safety net
+    }
+  }
+
+  /* headline word-by-word reveal */
+  const splitWords = (el) => {
+    const walk = (node) => {
+      [...node.childNodes].forEach((n) => {
+        if (n.nodeType === 3) {
+          const frag = document.createDocumentFragment();
+          n.textContent.split(/(\s+)/).forEach((part) => {
+            if (!part) return;
+            if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+            const w = document.createElement("span"); w.className = "w";
+            const inner = document.createElement("span"); inner.textContent = part;
+            w.appendChild(inner); frag.appendChild(w);
+          });
+          n.replaceWith(frag);
+        } else if (n.nodeType === 1) walk(n);
+      });
+    };
+    walk(el);
+    el.querySelectorAll(".w > span").forEach((s, i) => s.style.setProperty("--i", i));
+  };
+  const heads = document.querySelectorAll("h2.split");
+  if (!reduce && "IntersectionObserver" in window) {
+    heads.forEach(splitWords);
+    const hio = new IntersectionObserver((es) => es.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add("in"); hio.unobserve(e.target); }
+    }), { threshold: 0.4 });
+    heads.forEach((h) => { h.classList.add("split-ready"); hio.observe(h); });
+  }
+
+  /* gentle scroll parallax: hero copy drifts and fades, big chapter numbers float,
+     photos shift a few pixels inside their frames */
+  const heroInner = $(".hero-inner");
+  const hero = $(".hero");
+  const nums = [...document.querySelectorAll(".chapter-num")];
+  const pics = [...document.querySelectorAll(".trip img, .card-img img, .passion-img img, .about .photo")];
+  function parallax() {
+    if (reduce) return;
+    if (hero && heroInner) {
+      const h = hero.offsetHeight, y = Math.min(scrollY, h);
+      heroInner.style.translate = `0 ${(y * 0.18).toFixed(1)}px`;
+      heroInner.style.opacity = String(Math.max(0, 1 - y / (h * 0.9)).toFixed(3));
+    }
+    const vh = innerHeight;
+    nums.forEach((n) => {
+      const r = n.parentElement.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > vh) return;
+      n.style.translate = `0 ${((r.top - vh * 0.3) * -0.18).toFixed(1)}px`;
+    });
+    pics.forEach((img) => {
+      const r = img.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > vh) return;
+      const k = (r.top + r.height / 2 - vh / 2) / vh; // -1 .. 1 around screen centre
+      img.style.translate = `0 ${(k * -14).toFixed(1)}px`;
+    });
+  }
+  spy();
+  parallax();
 })();

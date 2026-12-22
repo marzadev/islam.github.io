@@ -14,10 +14,12 @@
   <header class="nav">
     <div class="wrap nav-inner">
       <a href="index.html" class="brand"><span class="logo-mark" aria-hidden="true"></span><span data-field="name"></span></a>
-      <nav class="pill-nav glass">
-        <a href="projects.html" data-nav="projects">Projects</a>
-        <a href="experience.html" data-nav="experience">Experience</a>
-        <a href="life.html" data-nav="life">Off the Clock</a>
+      <nav class="pill-nav glass" aria-label="Sections">
+        <span class="nav-indicator" aria-hidden="true"></span>
+        <a href="index.html#about" data-nav="about">About</a>
+        <a href="index.html#projects" data-nav="projects">Projects</a>
+        <a href="index.html#experience" data-nav="experience">Experience</a>
+        <a href="index.html#life" data-nav="life">Off the Clock</a>
         <a href="index.html#contact" data-nav="contact">Contact</a>
       </nav>
       <div class="nav-actions">
@@ -38,7 +40,7 @@
 
   <footer class="wrap footer">
     <span>© <span id="year"></span> <span data-field="name"></span></span>
-    <span data-field="location"></span>
+    <a href="index.html#projects" class="to-top">All projects ↗</a>
   </footer>
 
   <script src="content.js"></script>

@@ -628,3 +628,109 @@ body::before {
     linear-gradient(160deg, rgba(5,147,198,.06), rgba(216,57,149,.05) 55%, rgba(242,137,90,.04)),
     repeating-linear-gradient(90deg, var(--reed) 0 2px, transparent 2px 14px);
 }
+
+/* =========================================================
+   One-page layout
+   ========================================================= */
+html { scroll-padding-top: 84px; }
+
+/* sliding highlight behind the active menu item */
+.pill-nav { position: relative; }
+.pill-nav a { position: relative; z-index: 1; }
+.pill-nav a.active { background: transparent !important; }
+.nav-indicator {
+  position: absolute; z-index: 0; left: 0; top: 5px; bottom: 5px; width: 0; border-radius: 999px; opacity: 0;
+  background: rgba(255, 255, 255, .24); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .25);
+  transition: transform .5s cubic-bezier(.2, .8, .2, 1), width .5s cubic-bezier(.2, .8, .2, 1), opacity .3s, background .3s;
+}
+.nav.scrolled .nav-indicator { background: var(--accent-grad); box-shadow: 0 6px 18px -8px rgba(216, 57, 149, .6); }
+.nav.scrolled .pill-nav a.active { color: #fff; }
+@media (max-width: 720px) {
+  body.one-page .pill-nav a[data-nav="contact"], .pill-nav a[data-nav="contact"] { display: inline-block; }
+}
+
+/* side rail: dots that track your place in the page */
+.rail { display: none; }
+@media (min-width: 1180px) {
+  .rail {
+    display: flex; flex-direction: column; gap: 14px; position: fixed; right: 26px; top: 50%; translate: 0 -50%; z-index: 30;
+  }
+  .rail a { position: relative; display: block; width: 10px; height: 10px; border-radius: 999px; text-decoration: none;
+    background: color-mix(in srgb, var(--ink) 18%, transparent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--bg) 70%, transparent);
+    transition: height .45s cubic-bezier(.2, .8, .2, 1), background .3s; }
+  .rail a.active { height: 30px; background: var(--accent-grad); }
+  .rail a span {
+    position: absolute; right: 22px; top: 50%; translate: 6px -50%; white-space: nowrap; font-size: .78rem; font-weight: 500;
+    padding: 4px 10px; border-radius: 999px; color: var(--ink); background: var(--card-bg); border: 1px solid var(--line);
+    backdrop-filter: blur(10px); opacity: 0; pointer-events: none; transition: opacity .25s, translate .25s;
+  }
+  .rail a:hover span, .rail a:focus-visible span { opacity: 1; translate: 0 -50%; }
+  body[data-active="top"] .rail a:not(.active) { background: rgba(255, 255, 255, .55); box-shadow: none; }
+}
+
+/* scroll cue in the hero */
+.scroll-cue { position: absolute; right: 28px; bottom: 34px; z-index: 2; width: 26px; height: 42px; border-radius: 14px;
+  border: 1.5px solid rgba(255, 255, 255, .7); display: none; }
+.scroll-cue span { position: absolute; left: 50%; top: 8px; width: 4px; height: 8px; margin-left: -2px; border-radius: 2px; background: #fff;
+  animation: cue 1.8s cubic-bezier(.6, 0, .4, 1) infinite; }
+@keyframes cue { 0% { opacity: 0; transform: translateY(0); } 30% { opacity: 1; } 80% { opacity: 0; transform: translateY(14px); } 100% { opacity: 0; } }
+@media (min-width: 1000px) and (min-height: 700px) { .scroll-cue { display: block; } }
+
+/* tools ticker */
+.marquee {
+  position: relative; overflow: hidden; padding: 22px 0; border-bottom: 1px solid var(--line);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+.marquee-track { display: flex; align-items: center; gap: 22px; width: max-content; animation: marquee 55s linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+.mq-item { font-size: clamp(1rem, 2vw, 1.35rem); font-weight: 300; letter-spacing: -0.01em; white-space: nowrap; color: var(--ink); opacity: .78; }
+.mq-dot { font-size: .8rem; background: var(--accent-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+/* chapters: the four big sections */
+.chapter { position: relative; padding: 96px 16px 40px; }
+@media (min-width: 700px) { .chapter { padding: 128px 32px 56px; } }
+.chapter::before {
+  content: ""; position: absolute; left: 16px; right: 16px; top: 0; height: 1px; opacity: .45;
+  background: linear-gradient(90deg, transparent, var(--sky) 25%, var(--pink) 75%, transparent);
+}
+@media (min-width: 700px) { .chapter::before { left: 32px; right: 32px; } }
+.chapter > *:not(.chapter-num) { position: relative; z-index: 1; }
+.chapter-num {
+  position: absolute; z-index: 0; right: 16px; top: 40px; pointer-events: none; user-select: none;
+  font-size: clamp(7rem, 20vw, 17rem); font-weight: 200; line-height: .8; letter-spacing: -0.06em;
+  background: var(--accent-grad); -webkit-background-clip: text; background-clip: text; color: transparent; opacity: .13;
+}
+@media (min-width: 700px) { .chapter-num { right: 32px; } }
+.chapter .section-head h2 { font-size: clamp(2.6rem, 6.5vw, 4.8rem); }
+.chapter .section-head .lede { margin-top: 14px; }
+.section-head.sub { margin: 84px 0 26px; }
+.sub-title { font-size: clamp(1.7rem, 3.4vw, 2.4rem); font-weight: 300; letter-spacing: -0.03em; }
+.chapter .grid, .chapter .timeline, .chapter .about { margin-top: 8px; }
+.in-progress { margin-top: 0; }
+.contact-wrap { padding-top: 96px; }
+
+/* headline word-by-word reveal */
+.split-ready .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .08em; margin-bottom: -.08em; }
+.split-ready .w > span { display: inline-block; transform: translateY(108%); transition: transform 1s cubic-bezier(.2, .8, .2, 1) calc(var(--i, 0) * 70ms); }
+.split-ready.in .w > span { transform: none; }
+
+/* photos get a little room so scroll parallax never shows an edge */
+.card-img img, .trip img, .passion-img img { scale: 1.08; }
+.card-img img, .trip img, .passion-img img, .about .photo { transition: transform .8s cubic-bezier(.2, .7, .2, 1); }
+
+/* footer link */
+.to-top { color: var(--muted); text-decoration: none; }
+.to-top:hover { color: var(--pink); }
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none; flex-wrap: wrap; width: auto; }
+  .marquee-track > :nth-child(n + 53) { display: none; }
+  .nav-indicator, .rail a { transition: none; }
+  .scroll-cue span { animation: none; }
+}
+@media (max-width: 720px) {
+  .pill-nav { -webkit-mask-image: linear-gradient(90deg, transparent, #000 14px, #000 calc(100% - 14px), transparent);
+                      mask-image: linear-gradient(90deg, transparent, #000 14px, #000 calc(100% - 14px), transparent); }
+}
