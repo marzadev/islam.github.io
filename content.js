@@ -77,9 +77,9 @@ const SITE = {
       dates: "Dec 2025 – Present",
       project: "crane-safety", // links this block to its project page (optional)
       points: [
-        "Built a multi-DOF dynamic model of off-center tower crane lift-off in MATLAB/Simulink with rigid-body dynamics, elastic rigging, and nonlinear contact/friction to predict cab tilt, cable slack, and peak hoist forces.",
-        "Derived and solved coupled force–moment equations of motion with numerical ODE solvers, varying lift offset, rigging length, and hoist force to map failure-critical conditions.",
-        "Helped redesign and test the physical validation apparatus in SolidWorks, fixing unintended contact, loose weight plates, and base movement that made the rig behave differently from the model.",
+        "Helped build a multi-DOF dynamic model of off-center tower crane lift-off in MATLAB/Simulink with rigid-body dynamics, elastic rigging, and nonlinear contact/friction to predict cab tilt, cable slack, and peak hoist forces.",
+        "Helped derive and solve coupled force–moment equations of motion with numerical ODE solvers, varying lift offset, rigging length, and hoist force to map failure-critical conditions.",
+        "Helped identify where the physical validation apparatus broke the model's assumptions (unintended contact, loose weight plates, base movement), then helped redesign it in SolidWorks and machine and build the new parts.",
         "Presented the redesigned apparatus and validation methodology to faculty, sponsors, and investors at the Crane Safety Research Center's annual meeting.",
       ],
     },
@@ -89,7 +89,7 @@ const SITE = {
       dates: "Aug 2025 – Present",
       project: "ferrock",
       points: [
-        "Fabricated 12+ multi-layer Ferrock composites for Martian habitat construction and ran compressive tests up to 1.1 MPa to characterize stress–strain behavior.",
+        "Fabricated 12+ multi-layer Ferrock composites for Martian habitat construction and ran compressive tests (peak strength 0.87 MPa) to characterize stress–strain behavior.",
         "Designed carbon-fiber reinforcement meshes and controlled binder/regolith mixing ratios (60% by weight), reducing curing irregularities by 30%.",
         "Characterized strength–extrudability tradeoffs between 17.5% and 20% water content for additive manufacturing, writing MATLAB scripts to extract stress-strain curves from Instron data.",
         "Now curing Ferrock in a low-pressure, CO₂-filled chamber that mimics the Martian atmosphere and comparing its compressive and split-cylinder tensile strength against concrete.",
@@ -238,10 +238,10 @@ const PROJECTS = [
     id: "collapsible-solar-array",
     title: "Collapsible Solar Array",
     summary:
-      "Redesigning the Energy Club's portable 400 W solar demo unit: a wheeled cart that stows upright for transport and folds out into a level, tiltable array that powers real appliances.",
+      "Redesigned the Energy Club's portable 400 W solar demo unit: a wheeled cart that stows upright for transport and folds out into a level, tiltable array that powers real appliances.",
     cover: "images/solar-cad.jpg",
     year: "Fall 2026",
-    role: "Mechanical team · Energy Club at Georgia Tech",
+    role: "Structural Lead · Energy Club at Georgia Tech",
     tags: ["Design", "FEA", "Energy"],
     tools: ["SolidWorks", "FEA"],
     featured: false,
@@ -253,7 +253,7 @@ const PROJECTS = [
     sections: [
       {
         heading: "The goal",
-        text: "The Energy Club uses a portable solar array to show students, faculty and sponsors how solar power is generated, stored and used. A working prototype already existed. This semester our team is redesigning it to be more stable, easier to move and set up, and to stream live performance data.",
+        text: "The Energy Club uses a portable solar array to show students, faculty and sponsors how solar power is generated, stored and used. A working prototype already existed. This semester our team redesigned it to be more stable, easier to move and set up, and to stream live performance data.",
         images: [
           { src: "images/solar-prototype-1.jpg", caption: "The original prototype, unfolding." },
           { src: "images/solar-prototype-2.jpg", caption: "The original prototype, fully deployed." },
@@ -261,7 +261,7 @@ const PROJECTS = [
       },
       {
         heading: "Mechanical redesign",
-        text: "I focus on the frame and folding mechanism. The array stows vertically for transport and deploys to a level working position, with locks in both positions, a tool-free 0–45° tilt, and an enclosure that protects the electronics while routing cables safely through every moving joint. We borrowed ideas from everyday products: folding tables, telescoping crutch legs with spring-button locks, and the ratcheting brackets on adjustable lounge chairs.",
+        text: "As structural lead, I owned the frame and folding mechanism. The array stows vertically for transport and deploys to a level working position, with locks in both positions, a tool-free 0–45° tilt, and an enclosure that protects the electronics while routing cables safely through every moving joint. We borrowed ideas from everyday products: folding tables, telescoping crutch legs with spring-button locks, and the ratcheting brackets on adjustable lounge chairs.",
         image: "images/solar-brainstorm.jpg",
         caption: "Early concept brainstorming for the new housing and folding mechanism.",
       },
@@ -279,7 +279,7 @@ const PROJECTS = [
       },
       {
         heading: "Status",
-        text: "In progress. Next up are fabrication, full assembly, and repeated deploy-and-stow testing to make sure the locks and hinges hold up, ahead of the club's end-of-semester demo.",
+        text: "Built and tested. The redesigned array has been fabricated, assembled and tested.",
       },
     ],
     links: [],
