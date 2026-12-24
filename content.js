@@ -242,7 +242,7 @@ const PROJECTS = [
       "My own research project in the Crane Safety Research Center: a scale crane cab lifted by four adjustable slings, each with an inline load cell, to measure how uneven sling lengths shift the load and tilt the payload during lift-off.",
     cover: "images/sling-render.jpg",
     year: "2026 – Present",
-    role: "My own research project · Crane Safety Research Center",
+    role: "Researcher · Crane Safety Research Center",
     tags: ["Research", "Testing", "CAD"],
     tools: ["SolidWorks", "S-type load cells", "Data acquisition", "MATLAB"],
     featured: true,
