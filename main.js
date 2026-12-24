@@ -102,7 +102,8 @@ if ($("#project-grid")) {
   let list = [...PROJECTS].sort((a, b) => (b.featured === true) - (a.featured === true));
   if (onlyFeatured) list = list.filter((p) => p.featured);
   // home: two equal cards; projects page: first featured one spans full width
-  grid.innerHTML = list.map((p, i) => card(p, !onlyFeatured && p.featured && i === 0)).join("");
+  // cards sit in pairs; with an odd count the last one spans the full row so the grid ends evenly
+  grid.innerHTML = list.map((p, i) => card(p, !onlyFeatured && list.length % 2 === 1 && i === list.length - 1)).join("");
 
   if ($("#filters")) {
     const tags = ["All", ...new Set(PROJECTS.flatMap((p) => p.tags))];

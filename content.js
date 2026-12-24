@@ -28,7 +28,7 @@ const SITE = {
 
   stats: [
     { value: "5", label: "Research & industry roles" },
-    { value: "6", label: "Engineering projects" },
+    { value: "7", label: "Engineering projects" },
     { value: "3", label: "Research labs at Georgia Tech" },
   ],
 
@@ -231,6 +231,46 @@ const PROJECTS = [
         text: "I presented the redesigned apparatus and validation approach at the Crane Safety Research Center's annual meeting to faculty, sponsors and investors. The biggest lesson: a mechanically sound test rig can still give misleading results if its physical conditions don't match the system being modeled. Modeling and experimenting have to go back and forth.",
         image: "images/crane-presentation.jpg",
         caption: "Presenting the improved weight-plate support at the CSRC annual meeting.",
+      },
+    ],
+    links: [],
+  },
+  {
+    id: "sling-load-sharing",
+    title: "Four-Leg Sling Load-Sharing Rig",
+    summary:
+      "My own research project: a scale crane cab lifted by four adjustable slings, each with an inline load cell, to measure how uneven sling lengths shift the load and tilt the payload during lift-off.",
+    cover: "images/sling-render.jpg",
+    year: "2026 – Present",
+    role: "Independent researcher · Crane Safety Research Center (PURA proposal)",
+    tags: ["Research", "Testing", "CAD"],
+    tools: ["SolidWorks", "S-type load cells", "Data acquisition", "MATLAB"],
+    featured: true,
+    specs: [
+      { label: "Instrumented sling legs", value: "4" },
+      { label: "Sling configurations tested", value: "4" },
+      { label: "Planned trials", value: "12+" },
+    ],
+    sections: [
+      {
+        heading: "The question",
+        text: "When a tower crane is taken apart, the four slings lifting a section are rarely exactly the same length. A small mismatch can overload one leg, tilt the load, or let a sling go slack. I wanted to measure how much that actually matters, and which mismatches are the most dangerous.",
+      },
+      {
+        heading: "The rig",
+        text: "I designed a scale cab in SolidWorks, a rigid frame with removable weights, lifted by the lab crane through four adjustable slings that meet at a single master link. Each leg has an inline S-type load cell, so the tension in every sling is recorded throughout the lift.",
+        images: [
+          { src: "images/sling-cad.jpg", caption: "SolidWorks model of the test cab and four-leg rigging." },
+          { src: "images/sling-loadcell.jpg", caption: "Close-up render of an inline S-type load cell in one sling leg." },
+        ],
+      },
+      {
+        heading: "Experiments & model",
+        text: "The plan compares four set-ups: all slings equal, one shortened, two adjacent shortened, and two diagonally opposite shortened. For each, I'll measure every sling's tension, its share of the load, the payload's tilt, and whether any leg goes slack, then compare the results with a 3D force-equilibrium model in MATLAB.",
+      },
+      {
+        heading: "Status",
+        text: "In progress. The project is proposed through Georgia Tech's President's Undergraduate Research Awards (PURA), and I'm finalizing the apparatus, sensors and data acquisition before testing.",
       },
     ],
     links: [],
@@ -493,13 +533,6 @@ const PROJECTS = [
    Add or remove entries freely.
    --------------------------------------------------------- */
 const IN_PROGRESS = [
-  {
-    title: "Uneven Slings in Four-Leg Crane Lifts",
-    context: "Independent research · Crane Safety Research Center · PURA proposal",
-    status: "Proposal & apparatus design",
-    text: "My own research project, proposed through Georgia Tech's President's Undergraduate Research Awards (PURA). During tower-crane disassembly, slings that aren't exactly equal in length can overload individual legs, tilt the payload, or even go slack. I'm designing a small-scale cab model lifted by four adjustable slings, each with an inline load cell, to measure how shortening one sling, two adjacent slings, or two diagonal slings changes load sharing and tilt during lift-off. I'll then compare the measurements with a 3D force-equilibrium model in MATLAB.",
-    tags: ["Rigging mechanics", "Experimental design", "Load cells", "MATLAB"],
-  },
   {
     title: "Solar Power for Making Oxygen on Mars",
     context: "Sole-author research paper · Georgia Tech",
