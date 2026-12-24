@@ -14,7 +14,7 @@ const SITE = {
   email: "marzanulzahidulislam@gmail.com",
   linkedin: "https://www.linkedin.com/in/marzanul-islam/",
   github: "", // optional — leave "" to hide
-  resume: "assets/resume.pdf",
+  resume: "", // résumé removed from the site; add a PDF path here to show résumé buttons again
   photo: "images/headshot.jpg",
   openTo: "Georgia Tech ME · Graduating May 2027",
 
