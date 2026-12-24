@@ -239,10 +239,10 @@ const PROJECTS = [
     id: "sling-load-sharing",
     title: "Four-Leg Sling Load-Sharing Rig",
     summary:
-      "My own research project: a scale crane cab lifted by four adjustable slings, each with an inline load cell, to measure how uneven sling lengths shift the load and tilt the payload during lift-off.",
+      "My own research project in the Crane Safety Research Center: a scale crane cab lifted by four adjustable slings, each with an inline load cell, to measure how uneven sling lengths shift the load and tilt the payload during lift-off.",
     cover: "images/sling-render.jpg",
     year: "2026 – Present",
-    role: "Independent researcher · Crane Safety Research Center (PURA proposal)",
+    role: "My own research project · Crane Safety Research Center",
     tags: ["Research", "Testing", "CAD"],
     tools: ["SolidWorks", "S-type load cells", "Data acquisition", "MATLAB"],
     featured: true,
@@ -267,10 +267,6 @@ const PROJECTS = [
       {
         heading: "Experiments & model",
         text: "The plan compares four set-ups: all slings equal, one shortened, two adjacent shortened, and two diagonally opposite shortened. For each, I'll measure every sling's tension, its share of the load, the payload's tilt, and whether any leg goes slack, then compare the results with a 3D force-equilibrium model in MATLAB.",
-      },
-      {
-        heading: "Status",
-        text: "In progress. The project is proposed through Georgia Tech's President's Undergraduate Research Awards (PURA), and I'm finalizing the apparatus, sensors and data acquisition before testing.",
       },
     ],
     links: [],
