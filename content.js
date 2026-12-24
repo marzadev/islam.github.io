@@ -39,7 +39,7 @@ const SITE = {
     },
     {
       group: "Engineering Tools",
-      items: ["SolidWorks", "Fusion 360", "AutoCAD", "ANSYS Fluent", "Arduino", "Instron testing systems", "Load cells & data acquisition"],
+      items: ["SolidWorks", "Fusion 360", "AutoCAD", "ANSYS Fluent", "Arduino", "Instron testing systems", "Load cells", "IMUs (inertial measurement units)", "Motion capture", "Force plates", "Sensor integration & data acquisition (DAQ)", "Microsoft 365 (Excel, Word, PowerPoint, Outlook)"],
     },
     {
       group: "Fabrication & Testing",
@@ -49,7 +49,7 @@ const SITE = {
       group: "Methods & Domains",
       items: [
         "Finite Element Analysis", "Rigid-Body Dynamics", "ODE Solving", "Data-Driven Modeling",
-        "Experimental Design & Validation", "Stress-Strain Analysis", "Thermodynamic & Energy-Balance Modeling",
+        "Experimental Design & Validation", "Sensor Calibration & Test Instrumentation", "Stress-Strain Analysis", "Thermodynamic & Energy-Balance Modeling",
         "Electrochemistry (SOXE)", "Solar & Wind Energy Modeling", "Design for Manufacturability",
         "House of Quality & Spec Sheets", "FMEA", "Systems Engineering", "Techno-Economic Analysis (LCOE, ROI)",
         "Technical Due Diligence", "Agile / Scrum",
@@ -80,6 +80,7 @@ const SITE = {
         "Helped build a multi-DOF dynamic model of off-center tower crane lift-off in MATLAB/Simulink with rigid-body dynamics, elastic rigging, and nonlinear contact/friction to predict cab tilt, cable slack, and peak hoist forces.",
         "Helped derive and solve coupled force–moment equations of motion with numerical ODE solvers, varying lift offset, rigging length, and hoist force to map failure-critical conditions.",
         "Helped identify where the physical validation apparatus broke the model's assumptions (unintended contact, loose weight plates, base movement), then helped redesign it in SolidWorks and machine and build the new parts.",
+        "Instrumented the rig for lift-off trials: integrated a load cell above the rigging, IMUs and motion capture on the cab, and a DAQ to record lift force, cab tilt and rotation, and the insert-to-sleeve gap for comparison with the model.",
         "Presented the redesigned apparatus and validation methodology to faculty, sponsors, and investors at the Crane Safety Research Center's annual meeting.",
       ],
     },
@@ -192,7 +193,7 @@ const PROJECTS = [
     year: "Dec 2025 – Present",
     role: "Research Assistant · Crane Safety Research Center (Dr. William Singhose)",
     tags: ["Dynamics", "Research", "Testing", "CAD"],
-    tools: ["SolidWorks", "MATLAB / Simulink", "CNC machining"],
+    tools: ["SolidWorks", "MATLAB / Simulink", "CNC machining", "Load cells", "IMUs", "Motion capture", "DAQ"],
     featured: true,
     specs: [
       { label: "Model", value: "Multi-DOF" },
@@ -221,7 +222,7 @@ const PROJECTS = [
       },
       {
         heading: "Testing",
-        text: "We tested the rebuilt apparatus with lift-off trials under the lab's overhead crane, rigged with slings to the top frame like a real cab lift. I'm still helping run the instrumented trials that check the model against measured behavior.",
+        text: "We tested the rebuilt apparatus with lift-off trials under the lab's overhead crane, rigged with slings to the top frame like a real cab lift. I helped set up the instrumentation: a load cell above the rigging measures lift force, IMUs on the cab track its tilt and rotation, motion capture follows the cab's motion, and sensors at the inserts measure the gap between the cab inserts and the base sleeves, all logged through a data acquisition system. Varying the offset between the lifting point and the cab's centerline, we compare the measured force, tilt and gap against the dynamic model's predictions. I'm still helping run these trials.",
         image: "images/crane-test.jpg",
         caption: "Lift-off trial under the lab's overhead crane.",
       },
