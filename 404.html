@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Marzanul Islam</title>
+  <script>
+    // Old links used to live under /islam.github.io/ before the repository was renamed.
+    // Send those visitors to the same page on the new address, keeping ?query and #section.
+    (function () {
+      var old = "/islam.github.io";
+      var p = location.pathname;
+      if (p === old || p.indexOf(old + "/") === 0) {
+        var rest = p.slice(old.length) || "/";
+        location.replace(rest + location.search + location.hash);
+      }
+    })();
+  </script>
+  <style>
+    :root { color-scheme: light dark; }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; font-family: system-ui, -apple-system, Segoe UI, sans-serif;
+      background: linear-gradient(135deg, #0593C6, #D83995); color: #fff; text-align: center; padding: 24px; }
+    h1 { font-weight: 300; font-size: clamp(2rem, 6vw, 3.4rem); margin: 0 0 10px; }
+    p { opacity: .9; margin: 0 0 24px; }
+    a { display: inline-block; padding: 12px 22px; border-radius: 999px; background: #FCFFFF; color: #0c2233; text-decoration: none; font-weight: 500; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Page not found</h1>
+    <p>This page doesn't exist, but the portfolio does.</p>
+    <a href="/">Go to Marzanul Islam's portfolio ↗</a>
+  </main>
+</body>
+</html>
